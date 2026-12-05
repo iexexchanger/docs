@@ -11,12 +11,6 @@ description: >-
 
 <a href="./razrabotka-plaginov/integrations/rates-example.md" class="button primary" data-icon="arrow-right">Собрать первый плагин</a> <a href="../.gitbook/assets/docs-demo-rates.zip" class="button secondary" data-icon="download">Скачать пример ZIP</a>
 
-## Ресурсы <a href="#resursy" id="resursy"></a>
-
-<a href="https://exchanger-api.iexexchanger.com/" class="button primary" data-icon="arrow-up-right-from-square">Документация Exchanger API</a>
-
-[Вставки HTML, CSS и JS](./vstavki-html-css-i-js.md)
-
 ## Что вы хотите разработать? <a href="#chto-vy-khotite-razrabotat" id="chto-vy-khotite-razrabotat"></a>
 
 <table data-card-size="large" data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><h4><i class="fa-code">:code:</i> Основы разработки</h4></td><td>Манифест, PHP SDK, среды выполнения и первый пакет.</td><td><a href="./razrabotka-plaginov/obzor.md">Основы разработки</a></td></tr><tr><td><h4><i class="fa-plug">:plug:</i> Интеграции плагинов</h4></td><td>Курсы, мерчанты и выплаты, AML, KYC, уведомления и прокси.</td><td><a href="./razrabotka-plaginov/integrations.md">Интеграции плагинов</a></td></tr><tr><td><h4><i class="fa-table-cells-large">:table-cells-large:</i> Интерфейс и автоматизация</h4></td><td>Виджеты, административные страницы, события и расписания.</td><td><a href="./razrabotka-plaginov/interface.md">Интерфейс и автоматизация</a></td></tr><tr><td><h4><i class="fa-box-archive">:box-archive:</i> Проверка и выпуск</h4></td><td>Проверка ZIP в панели, установка, обновление и доставка пакета.</td><td><a href="./razrabotka-plaginov/release.md">Проверка и выпуск</a></td></tr></tbody></table>

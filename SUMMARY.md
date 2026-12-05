@@ -4,7 +4,16 @@
 
 ## Разработчикам
 
-* [Обзор и ресурсы](developers/README.md)
+* [Обзор](developers/README.md)
+* [Публичный адрес файла курсов](developers/export-rates-url.md)
+
+## Ресурсы
+
+* [Документация Exchanger API](https://exchanger-api.iexexchanger.com/)
+* [Вставки HTML, CSS и JS](developers/resources/vstavki-html-css-i-js.md)
+
+## Разработка плагинов
+
 * [Основы разработки плагинов](developers/razrabotka-plaginov/obzor.md)
   * [Манифест плагина](developers/razrabotka-plaginov/obzor/manifest.md)
   * [Среды выполнения и права](developers/razrabotka-plaginov/obzor/runtime.md)
@@ -27,8 +36,6 @@
   * [Тестирование и диагностика](developers/razrabotka-plaginov/release/testing.md)
   * [Установка и обновление](developers/razrabotka-plaginov/release/lifecycle.md)
   * [Распространение и каталог](developers/razrabotka-plaginov/release/catalog.md)
-* [Вставки HTML, CSS и JS](developers/vstavki-html-css-i-js.md)
-* [Публичный адрес файла курсов](developers/export-rates-url.md)
 
 ## Сервер и данные
 

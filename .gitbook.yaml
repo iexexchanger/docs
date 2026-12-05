@@ -3,4 +3,5 @@ structure:
   summary: SUMMARY.md
 
 redirects:
-  razrabotchikam/vstavki-html-css-i-js: developers/vstavki-html-css-i-js.md
+  razrabotchikam/vstavki-html-css-i-js: developers/resources/vstavki-html-css-i-js.md
+  developers/vstavki-html-css-i-js: developers/resources/vstavki-html-css-i-js.md
