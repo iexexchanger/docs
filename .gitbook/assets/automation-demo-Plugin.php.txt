@@ -1,0 +1,45 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Example\AutomationDemo;
+
+use iEXPackages\PluginManager\Core\Contracts\NativePluginCapabilityInterface;
+use iEXPackages\PluginManager\Core\DTO\PluginInvocation;
+use iEXPackages\PluginManager\Core\DTO\PluginInvocationResult;
+
+/** Показывает обработку события курсов и периодический запуск без изменения данных. */
+final class Plugin implements NativePluginCapabilityInterface
+{
+    /**
+     * Подтверждает событие курсов или запуск учебного расписания.
+     *
+     * @param PluginInvocation $invocation
+     * @return PluginInvocationResult
+     */
+    public function invoke(PluginInvocation $invocation): PluginInvocationResult
+    {
+        if ($invocation->action === 'health.check') {
+            return new PluginInvocationResult(true, ['healthy' => true]);
+        }
+
+        if ($invocation->action === 'events.deliver') {
+            $event = $invocation->payload['event'] ?? null;
+
+            if (is_array($event) && ($event['name'] ?? null) === 'rates.updated') {
+                return new PluginInvocationResult(true, ['received' => 'rates.updated']);
+            }
+        }
+
+        if ($invocation->action === 'demo.tick'
+            && ($invocation->payload['mode'] ?? null) === 'demo') {
+            return new PluginInvocationResult(true, ['completed' => 'demo-tick']);
+        }
+
+        return new PluginInvocationResult(
+            false,
+            errorCode: 'unsupported_request',
+            errorMessage: 'Проверьте действие и данные вызова.',
+        );
+    }
+}

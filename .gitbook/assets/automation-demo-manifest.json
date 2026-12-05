@@ -1,0 +1,57 @@
+{
+  "schema": "iex.plugin.v2",
+  "package": {
+    "namespace": "example",
+    "name": "automation-demo",
+    "version": "1.0.0"
+  },
+  "metadata": {
+    "title": "Автоматизация: пример",
+    "description": "Демонстрация события обновления курсов и запуска по расписанию."
+  },
+  "runtime": {
+    "kind": "native_php",
+    "entrypoint": "src/Plugin.php",
+    "config": {
+      "class": "Example\\AutomationDemo\\Plugin",
+      "actions": {
+        "health.check": { "abilities": [] },
+        "events.deliver": { "abilities": ["events:subscribe", "rates:read"] },
+        "demo.tick": { "abilities": ["schedules:manage"] }
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "key": "events.consumer",
+      "api_version": "v1",
+      "instance_key": "rate-events",
+      "permissions": ["events:subscribe", "rates:read"],
+      "events": [
+        {
+          "name": "rates.updated",
+          "api_version": "v1",
+          "max_attempts": 3,
+          "timeout_seconds": 15
+        }
+      ]
+    },
+    {
+      "key": "integration.generic",
+      "api_version": "v1",
+      "instance_key": "timer",
+      "permissions": ["core:read", "schedules:manage"],
+      "schedules": [
+        {
+          "name": "demo-tick",
+          "cron": "* * * * *",
+          "timezone": "UTC",
+          "action": "demo.tick",
+          "payload": { "mode": "demo" },
+          "enabled": true,
+          "max_concurrency": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Example\ServiceStatus;
+
+use iEXPackages\PluginManager\Core\Contracts\NativePluginCapabilityInterface;
+use iEXPackages\PluginManager\Core\DTO\PluginInvocation;
+use iEXPackages\PluginManager\Core\DTO\PluginInvocationResult;
+
+/** Возвращает фиксированный показатель для учебного рабочего стола. */
+final class Plugin implements NativePluginCapabilityInterface
+{
+    /**
+     * Поддерживает проверку состояния и загрузку данных одного виджета.
+     *
+     * @param PluginInvocation $invocation
+     * @return PluginInvocationResult
+     */
+    public function invoke(PluginInvocation $invocation): PluginInvocationResult
+    {
+        if ($invocation->action === 'health.check') {
+            return new PluginInvocationResult(true, ['healthy' => true]);
+        }
+
+        if ($invocation->action === 'workspace.widget.data'
+            && ($invocation->payload['widget'] ?? null) === 'service-status') {
+            return new PluginInvocationResult(true, ['value' => '42']);
+        }
+
+        return new PluginInvocationResult(
+            false,
+            errorCode: 'unsupported_request',
+            errorMessage: 'Проверьте действие и ключ виджета.',
+        );
+    }
+}

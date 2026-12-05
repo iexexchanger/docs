@@ -1,0 +1,57 @@
+{
+  "schema": "iex.plugin.v2",
+  "package": {
+    "namespace": "example",
+    "name": "service-status",
+    "version": "1.0.0"
+  },
+  "metadata": {
+    "title": "Статус сервиса",
+    "description": "Пример виджета с фиксированным значением."
+  },
+  "runtime": {
+    "kind": "native_php",
+    "entrypoint": "src/Plugin.php",
+    "config": {
+      "class": "Example\\ServiceStatus\\Plugin",
+      "actions": {
+        "health.check": {
+          "abilities": []
+        },
+        "workspace.widget.data": {
+          "abilities": [
+            "workspace-widgets:provide"
+          ]
+        }
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "key": "workspace.widget",
+      "api_version": "v1",
+      "instance_key": "widgets",
+      "permissions": [
+        "workspace-widgets:provide"
+      ],
+      "config": {
+        "widgets": [
+          {
+            "key": "service-status",
+            "title": "Статус сервиса",
+            "description": "Демонстрационный показатель.",
+            "version": 1,
+            "renderer": "metric",
+            "permissions": [
+              "admin_statistics"
+            ],
+            "size": {
+              "width": 2,
+              "height": 3
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

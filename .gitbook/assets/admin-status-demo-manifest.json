@@ -1,0 +1,87 @@
+{
+  "schema": "iex.plugin.v2",
+  "package": {
+    "namespace": "client-demo",
+    "name": "admin-status-demo",
+    "version": "1.0.0"
+  },
+  "metadata": {
+    "title": "Демонстрационная страница",
+    "description": "Проверка административной страницы только для чтения."
+  },
+  "runtime": {
+    "kind": "declarative",
+    "config": {
+      "actions": {
+        "health.check": {
+          "abilities": [],
+          "result": { "healthy": true }
+        },
+        "demo.status.load": {
+          "abilities": [],
+          "result": { "status": "Демонстрационные данные доступны" }
+        }
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "key": "ui.admin",
+      "api_version": "v1",
+      "instance_key": "admin",
+      "permissions": ["admin-ui:contribute"],
+      "config": {
+        "views": [
+          {
+            "id": "status",
+            "title": "Состояние интеграции",
+            "translations": {
+              "en": { "title": "Integration status" }
+            },
+            "layout": "dashboard",
+            "load_action": "demo.status.load",
+            "refresh_seconds": 0,
+            "blocks": [
+              {
+                "id": "demo-notice",
+                "type": "alert",
+                "variant": "info",
+                "text": "Страница использует демонстрационные данные."
+              },
+              {
+                "id": "demo-state",
+                "type": "stat",
+                "title": "Состояние",
+                "data_key": "status"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "adminNavigation": {
+    "version": 1,
+    "contributions": [
+      {
+        "kind": "category",
+        "id": "admin-status-demo-category",
+        "tab": "plugins",
+        "order": 100,
+        "definition": {
+          "id": "admin-status-demo",
+          "name": { "ru": "Демонстрация", "en": "Demo" },
+          "icon": "puzzle",
+          "children": [
+            {
+              "id": "admin-status-demo-page",
+              "name": { "ru": "Состояние", "en": "Status" },
+              "permission": "admin_plugin_view|admin_plugin_install",
+              "link": "/iexadmin/plugins/extensions/external/admin-status-demo/admin/status"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

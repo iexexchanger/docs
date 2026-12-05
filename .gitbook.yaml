@@ -1,0 +1,6 @@
+structure:
+  readme: README.md
+  summary: SUMMARY.md
+
+redirects:
+  razrabotchikam/vstavki-html-css-i-js: developers/vstavki-html-css-i-js.md
