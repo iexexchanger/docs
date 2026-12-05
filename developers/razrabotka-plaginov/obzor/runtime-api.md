@@ -2,9 +2,6 @@
 description: >-
   Проверяйте токен вызова и обращайтесь к секретам, KV-хранилищу, событиям,
   HTTP-брокеру и ресурсам обменника через Runtime API.
-tags:
-  - tag: reference
-    primary: true
 ---
 
 # Runtime API плагинов

@@ -2,9 +2,6 @@
 description: >-
   Как выбрать точку расширения iEXExchanger, собрать первый ZIP, проверить
   плагин в панели и передать его администратору.
-tags:
-  - tag: getting-started
-    primary: true
 ---
 
 # Разработка плагинов iEXExchanger

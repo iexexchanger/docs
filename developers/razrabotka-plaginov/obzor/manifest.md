@@ -2,9 +2,6 @@
 description: >-
   Соберите минимальный ZIP и заполните поля iex-plugin.json: идентификаторы,
   runtime, настройки, права и совместимость.
-tags:
-  - tag: reference
-    primary: true
 ---
 
 # Манифест плагина

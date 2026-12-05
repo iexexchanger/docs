@@ -2,9 +2,6 @@
 description: >-
   Подключите собственное действие через integration.generic, проверьте
   декларативный ZIP и его выполнение по расписанию в iEXExchanger.
-tags:
-  - tag: reference
-    primary: true
 ---
 
 # Универсальные интеграции

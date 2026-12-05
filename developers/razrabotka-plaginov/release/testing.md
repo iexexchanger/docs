@@ -2,9 +2,6 @@
 description: >-
   Как проверить ZIP в панели iEXExchanger, испытать плагин на стенде и собрать
   воспроизводимый отчёт об ошибке.
-tags:
-  - tag: troubleshooting
-    primary: true
 ---
 
 # Тестирование и диагностика

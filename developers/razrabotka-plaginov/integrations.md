@@ -2,9 +2,6 @@
 description: >-
   Готовые примеры плагинов для курсов, платежей, AML, KYC, уведомлений, прокси и
   собственных интеграций iEXExchanger.
-tags:
-  - tag: getting-started
-    primary: true
 ---
 
 # Интеграции плагинов

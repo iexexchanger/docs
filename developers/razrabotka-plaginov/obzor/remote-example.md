@@ -2,9 +2,6 @@
 description: >-
   Разверните HTTPS-обработчик на Node.js, соберите ZIP с манифестом и проверьте
   health.check из панели iEXExchanger.
-tags:
-  - tag: tutorial
-    primary: true
 ---
 
 # Внешний HTTPS-обработчик

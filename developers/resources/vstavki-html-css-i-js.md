@@ -2,9 +2,6 @@
 description: >-
   Подключите HTML, CSS или JavaScript на клиентском сайте, проверьте результат в
   браузере и исходном HTML, восстановите предыдущую вставку при сбое.
-tags:
-  - tag: tutorial
-    primary: true
 ---
 
 # Вставки HTML, CSS и JS

@@ -2,9 +2,6 @@
 description: >-
   Выберите контракт плагина iEXExchanger, соберите ZIP, проверьте его в панели и
   подтвердите первую рабочую операцию.
-tags:
-  - tag: getting-started
-    primary: true
 ---
 
 # Основы разработки

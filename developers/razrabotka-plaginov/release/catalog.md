@@ -2,9 +2,6 @@
 description: >-
   Как передать ZIP-плагин iEXExchanger, проверить SHA-256 и подготовить выпуск
   для локального каталога.
-tags:
-  - tag: release
-    primary: true
 ---
 
 # Распространение и каталог
