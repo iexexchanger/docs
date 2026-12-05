@@ -1,0 +1,19 @@
+getting-started:
+  label: Быстрый старт
+  color: green
+
+reference:
+  label: Справочник
+  color: blue
+
+tutorial:
+  label: Практика
+  color: purple
+
+troubleshooting:
+  label: Диагностика
+  color: orange
+
+release:
+  label: Поставка
+  color: cyan

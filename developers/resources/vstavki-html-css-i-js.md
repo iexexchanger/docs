@@ -1,30 +1,71 @@
 ---
 description: >-
-  Как подключить HTML, CSS и JavaScript на клиентском сайте iEXExchanger,
-  проверить браузерные и SSR-вставки и отменить изменения.
+  Подключите HTML, CSS или JavaScript на клиентском сайте, проверьте результат в
+  браузере и исходном HTML, восстановите предыдущую вставку при сбое.
+tags:
+  - tag: tutorial
+    primary: true
 ---
 
 # Вставки HTML, CSS и JS
 
-Пользовательские вставки позволяют подключать к пользовательской части обменника сторонние виджеты, чаты, системы аналитики, коды подтверждения, дополнительные стили и другие интеграции без изменения исходного кода и повторной сборки Frontend.
+Подключите чат, аналитический скрипт или дополнительные стили через каталог `ng-custom`. Режим браузера подходит для кода, который должен работать при переходах внутри сайта. SSR подходит для разметки, которую сервису нужно найти в исходном HTML-ответе.
 
-На новых серверах вставки хранятся в отдельном общем каталоге:
+Подготовьте домен клиентского сайта, [SSH-доступ к серверу Frontend](https://docs.iexexchanger.com/server-i-dannye/podklyuchenie-k-serveru-po-ssh) и права `sudo` для изменения файлов. Если у вас есть доступ только к панели управления, передайте подготовленную вставку администратору сервера. Он выберет файл и проверит результат на тестовом домене.
+
+Штатный каталог для вставок:
 
 ```
 /var/www/iexexchanger/shared/frontend/ng-custom
 ```
 
-Работа с файлами выполняется на сервере Frontend через SSH. Отдельного редактора пользовательских вставок в административной панели нет.
-
 {% hint style="info" %}
-Старая схема с FastPanel, созданием `public/ng-custom` внутри проекта и ручным добавлением `location` в Nginx больше не используется. Каталог, права доступа и конфигурацию Nginx создаёт установщик iEXExchanger.
+На сервере со штатным установщиком каталог, начальные файлы и маршрут Nginx `/ng-custom/` уже создаются установкой. На сервере с FastPanel или собственной конфигурацией попросите владельца подтвердить фактические путь и настройки перед редактированием.
 {% endhint %}
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Выбрать режим</strong></td><td>Сравните браузерную загрузку и SSR-вставки.</td><td><a href="./vstavki-html-css-i-js.md#rezhimy-raboty">./vstavki-html-css-i-js.md#rezhimy-raboty</a></td></tr><tr><td><strong>Включить на сервере</strong></td><td>Проверьте каталог и настройки Frontend.</td><td><a href="./vstavki-html-css-i-js.md#vklyuchenie-na-ustanovlennom-servere">./vstavki-html-css-i-js.md#vklyuchenie-na-ustanovlennom-servere</a></td></tr><tr><td><strong>Проверить в браузере</strong></td><td>Проверьте доступность файлов, флаг и загрузку.</td><td><a href="./vstavki-html-css-i-js.md#proverka-brauzernogo-rezhima">./vstavki-html-css-i-js.md#proverka-brauzernogo-rezhima</a></td></tr><tr><td><strong>Проверить SSR</strong></td><td>Найдите маркеры вставки в исходном HTML.</td><td><a href="./vstavki-html-css-i-js.md#proverka-ssr-rezhima">./vstavki-html-css-i-js.md#proverka-ssr-rezhima</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Выбрать режим</strong></td><td>Сравните браузерную загрузку и SSR-вставки.</td><td><a href="vstavki-html-css-i-js.md#rezhimy-raboty">vstavki-html-css-i-js.md#rezhimy-raboty</a></td></tr><tr><td><strong>Включить на сервере</strong></td><td>Проверьте каталог и настройки Frontend.</td><td><a href="vstavki-html-css-i-js.md#vklyuchenie-na-ustanovlennom-servere">vstavki-html-css-i-js.md#vklyuchenie-na-ustanovlennom-servere</a></td></tr><tr><td><strong>Проверить в браузере</strong></td><td>Проверьте доступность файлов, флаг и загрузку.</td><td><a href="vstavki-html-css-i-js.md#proverka-brauzernogo-rezhima">vstavki-html-css-i-js.md#proverka-brauzernogo-rezhima</a></td></tr><tr><td><strong>Проверить SSR</strong></td><td>Найдите маркеры вставки в исходном HTML.</td><td><a href="vstavki-html-css-i-js.md#proverka-ssr-rezhima">vstavki-html-css-i-js.md#proverka-ssr-rezhima</a></td></tr></tbody></table>
+
+## Проверьте подключение на тестовом сайте <a href="#proverte-podklyuchenie-na-testovom-saite" id="proverte-podklyuchenie-na-testovom-saite"></a>
+
+{% stepper %}
+{% step %}
+### Выберите браузерный режим <a href="#vyberite-brauzernyi-rezhim" id="vyberite-brauzernyi-rezhim"></a>
+
+Убедитесь, что `CLIENT_CUSTOM_SCRIPTS_ENABLED` включён. Если его нужно изменить, используйте [настройку установленного сервера](#vklyuchenie-na-ustanovlennom-servere). Сохраните копию `client-snippets.html` за пределами публичного каталога.
+{% endstep %}
+
+{% step %}
+### Добавьте временный маркер <a href="#dobavte-vremennyi-marker" id="dobavte-vremennyi-marker"></a>
+
+Откройте `client-snippets.html` командой `sudoedit /var/www/iexexchanger/shared/frontend/ng-custom/client-snippets.html`. Добавьте строку ниже после существующего содержимого и сохраните файл.
+
+{% code title="client-snippets.html" %}
+```html
+<span id="iex-custom-test" hidden>Вставка загружена</span>
+```
+{% endcode %}
+{% endstep %}
+
+{% step %}
+### Найдите маркер после загрузки сайта <a href="#naidite-marker-posle-zagruzki-saita" id="naidite-marker-posle-zagruzki-saita"></a>
+
+Откройте тестовый сайт в новом приватном окне. В **Network** проверьте ответ для `/ng-custom/client-snippets.html`. Затем выполните в **Console**:
+
+```javascript
+document.querySelectorAll('#iex-custom-test').length
+```
+
+Ожидаемый результат — `1`. Перейдите на другую страницу по ссылке внутри сайта и повторите запрос. Число должно остаться прежним. После проверки удалите пробную строку из файла и обновите страницу. Запрос должен вернуть `0`.
+{% endstep %}
+{% endstepper %}
+
+Если вы подключаете метатег или другой фрагмент для исходного HTML, используйте [проверку SSR](#proverka-ssr-rezhima).
+
+***
 
 ## Как устроена система на новых серверах <a href="#kak-ustroena-sistema-na-novykh-serverakh" id="kak-ustroena-sistema-na-novykh-serverakh"></a>
 
-Каталог `ng-custom` находится в общей директории `shared`, а не внутри конкретного релиза Frontend. Благодаря этому пользовательские файлы не заменяются при штатном обновлении или откате приложения.
+Каталог `ng-custom` находится в общей директории `shared`. Штатное обновление или откат приложения заменяет релиз Frontend и сохраняет файлы из этого каталога.
 
 Файлы доступны через основной домен Frontend:
 
@@ -32,7 +73,7 @@ description: >-
 https://ваш_домен/ng-custom/имя-файла
 ```
 
-Домен Backend `https://app.ваш_домен` для пользовательских вставок не используется.
+Проверяйте вставки на домене, на котором клиенты открывают обменник.
 
 Установщик автоматически:
 
@@ -144,7 +185,7 @@ services:
 
 ## Включение на установленном сервере <a href="#vklyuchenie-na-ustanovlennom-servere" id="vklyuchenie-na-ustanovlennom-servere"></a>
 
-Для работы потребуются SSH-доступ и возможность выполнять команды через `sudo`.
+Выполните шаги на тестовой установке. На рабочем обменнике согласуйте время перезапуска службы и проверьте, что у вас есть копия исходных значений изменяемых параметров.
 
 {% stepper %}
 {% step %}
@@ -170,7 +211,7 @@ sudo ls -la /var/www/iexexchanger/shared/frontend/ng-custom
 sudoedit /etc/iexexchanger/frontend.env
 ```
 
-Для включения обоих режимов должны использоваться значения:
+Найдите существующие параметры и сохраните их значения, чтобы вернуть настройки при необходимости. Ставьте `true` только для требуемого режима. Пример включает оба режима:
 
 ```dotenv
 CLIENT_CUSTOM_SCRIPTS_ENABLED="true"
@@ -178,9 +219,7 @@ CLIENT_CUSTOM_SSR_ENABLED="true"
 CLIENT_CUSTOM_DIR="/var/www/iexexchanger/shared/frontend/ng-custom"
 ```
 
-Для отключения отдельного режима укажите `"false"`.
-
-Не изменяйте `CLIENT_CUSTOM_DIR`, если сервер установлен штатным установщиком iEXExchanger.
+Для режима, который требуется отключить, укажите `"false"`. На сервере со штатным установщиком сохраните значение `CLIENT_CUSTOM_DIR` из примера.
 {% endstep %}
 
 {% step %}
@@ -208,7 +247,7 @@ sudo systemctl is-active iex-frontend.service
 active
 ```
 
-Если служба не запустилась, проверьте её состояние и журнал:
+Если служба в состоянии `active`, откройте клиентский сайт. Проверьте, что открывается начальная страница, работают переходы и появляется нужная вставка. При сбое проверьте состояние службы и журнал:
 
 ```bash
 sudo systemctl status iex-frontend.service --no-pager
@@ -245,7 +284,7 @@ sudoedit /var/www/iexexchanger/shared/frontend/ng-custom/ssr-body-start.html
 sudoedit /var/www/iexexchanger/shared/frontend/ng-custom/ssr-body-end.html
 ```
 
-Перед значительным изменением сохраните копию файла в защищённом каталоге вне `/var/www/iexexchanger/shared/frontend/ng-custom`.
+Перед изменением сохраните предыдущую версию файла в защищённом каталоге за пределами `/var/www/iexexchanger/shared/frontend/ng-custom`. Если папку редактируют несколько человек, зафиксируйте имя изменяемого файла и время изменения, чтобы при откате восстановить нужную версию.
 
 Не храните резервные копии с расширениями `.bak`, `.old` или `.copy` внутри публичного каталога: такие файлы также могут стать доступными через сайт.
 
@@ -651,7 +690,7 @@ ng-custom/ssr-head.html
 
 ## Применение изменений <a href="#primenenie-izmenenii" id="primenenie-izmenenii"></a>
 
-После сохранения `client-scripts.js` или `client-snippets.html` обновите страницу в браузере.
+После сохранения `client-scripts.js` или `client-snippets.html` полностью обновите страницу. Переход внутри уже открытого сайта проверяет реакцию кода на смену маршрута, а полная загрузка заново запрашивает файлы.
 
 После сохранения SSR-файла откройте страницу заново. Frontend проверяет время изменения файла и использует новое содержимое без пересборки и перезапуска службы.
 
@@ -689,7 +728,7 @@ curl -I https://ваш_домен/ng-custom/client-scripts.js
 curl -I https://ваш_домен/ng-custom/client-snippets.html
 ```
 
-Ожидается успешный HTTP-ответ и заголовки, запрещающие кеширование.
+Для каждого файла ожидайте HTTP `200` и заголовок `Cache-Control` с `no-store`. Если у вас несколько публичных доменов, повторите запрос на том, где работает интеграция.
 
 {% hint style="warning" %}
 Успешный ответ по `/ng-custom/` подтверждает только доступность файла. Он не подтверждает, что браузерный или SSR-режим включён.
@@ -723,7 +762,7 @@ true
 window.IEX_CUSTOM_SCRIPT_API?.version
 ```
 
-Ожидаемый результат:
+Когда API доступен, команда возвращает строку с его версией. Пример значения:
 
 ```
 1.1.0
@@ -734,6 +773,8 @@ window.IEX_CUSTOM_SCRIPT_API?.version
 ```javascript
 window.IEX_CUSTOM_SCRIPT_API?.currentRoute()
 ```
+
+Откройте ссылку внутри сайта и повторите команду. `path` в результате должен соответствовать новой странице. Так можно отделить ошибку подписки на маршрут от ошибки загрузки файлов.
 {% endstep %}
 
 {% step %}
@@ -746,7 +787,7 @@ client-scripts.js
 client-snippets.html
 ```
 
-Во вкладке Console проверьте отсутствие сообщений с префиксом:
+Убедитесь, что браузер получил оба файла. Если файл получен, но виджет не появился, проверьте в **Console** сообщения с префиксом:
 
 ```
 [ClientCustomScripts]
@@ -780,13 +821,15 @@ iex-custom:ssr-body-start
 iex-custom:ssr-body-end
 ```
 
-Маркер появляется только для непустого слота.
+Маркер появляется только для непустого слота. Рядом с ним найдите свой фрагмент и проверьте, что он стоит в нужной части HTML. Для локализованной вставки повторите проверку на адресе соответствующего языка. Для проверки исходного ответа используйте **Исходный код страницы**. Вкладка **Elements** показывает DOM после выполнения JavaScript.
 {% endtab %}
 {% endtabs %}
 
 {% hint style="success" %}
-Изменение применено корректно, если файл доступен по Frontend-домену, нужный режим включён, браузерный API или SSR-маркер присутствует, а интеграция продолжает работать после переходов между страницами.
+Для браузерного режима проверьте работу на первой странице и при внутреннем переходе. Для SSR проверьте точный фрагмент исходного HTML после полной загрузки каждой нужной страницы. Если вставка грузит сторонний скрипт, дополнительно проверьте запрос к его домену и результат работы скрипта.
 {% endhint %}
+
+***
 
 ## Безопасность <a href="#bezopasnost" id="bezopasnost"></a>
 
@@ -999,4 +1042,25 @@ curl -I https://ваш_домен/ng-custom/client-scripts.js
 curl -Ls https://ваш_домен | grep -n 'iex-custom:ssr'
 ```
 
-После этого повторите проверку в браузере на первой странице, при переходе между разделами и в личном кабинете.
+После восстановления проверьте работу на первой странице, при переходе между разделами и в личном кабинете, если вставка применялась там. Если меняли `frontend.env`, верните записанные значения, перезапустите службу и убедитесь, что она в состоянии `active`.
+
+* [ ] Предыдущая версия файла или конфигурации восстановлена.
+* [ ] Сайт открывается, а ошибка или дублирование виджета больше не воспроизводятся.
+* [ ] Проверено нужное поведение после полной загрузки и, для браузерного режима, после внутреннего перехода.
+
+{% prompt description="Проверить вставку на тестовом сайте" icon="rectangle-terminal" openInAIProviders="true" defaultExpanded="hidden" %}
+```markdown
+Помоги проверить вставку iEXExchanger по статье
+https://docs.iexexchanger.com/developers/resources/vstavki-html-css-i-js.
+
+Входные данные: [цель вставки], [ожидаемый режим], [имя файла],
+[маршрут тестовой страницы], [наблюдение в Network, Console или исходном HTML].
+Сначала проверь, какие необходимые данные уже есть, и запроси недостающие.
+
+Дай короткую инструкцию: файл для вставки, проверка первой загрузки,
+проверка внутреннего перехода или другой локали, ожидаемый результат
+и способ отката. Сохрани точные названия файлов, флагов и элементов интерфейса.
+Если статья недоступна, сообщи об этом и попроси её обезличенный фрагмент.
+Используй только безопасные тестовые данные и команды проверки.
+```
+{% endprompt %}

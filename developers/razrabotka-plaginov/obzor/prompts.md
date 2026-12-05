@@ -1,14 +1,31 @@
 ---
 description: >-
-  Готовые промпты для AI-агентов: собрать источник курсов, проверить ZIP,
-  подготовить обновление и диагностировать плагин iEXExchanger.
+  Готовые задачи для AI-агента: спроектировать и проверить плагин, разобрать
+  HTTPS-вызов, подготовить ZIP или обновление.
+tags:
+  - tag: reference
+    primary: true
 ---
 
 # Промпты для разработки плагинов
 
 Выберите задачу и заполните параметры в квадратных скобках. Передайте агенту исходники пакета и название целевой поставки, а для проверки — отдельный стенд и синтетические данные. Секреты предоставляйте через защищённое окружение. Для поиска используйте [MCP документации](https://docs.iexexchanger.com/nachalo-raboty/rabota-s-ai/mcp) или [индекс Markdown](https://docs.iexexchanger.com/llms.txt).
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Создать источник курсов</strong></td><td>Манифест, ZIP и проверка котировки для одной пары.</td><td><a href="./prompts.md#sozdat-istochnik-kursov">./prompts.md#sozdat-istochnik-kursov</a></td></tr><tr><td><strong>Проверить ZIP перед передачей</strong></td><td>SHA-256, предпросмотр и результаты проверок стенда.</td><td><a href="./prompts.md#proverit-zip-pered-peredachei">./prompts.md#proverit-zip-pered-peredachei</a></td></tr><tr><td><strong>Подготовить обновление</strong></td><td>Сравнение релизов, проверка перехода и отката.</td><td><a href="./prompts.md#podgotovit-obnovlenie">./prompts.md#podgotovit-obnovlenie</a></td></tr><tr><td><strong>Диагностировать сбой</strong></td><td>Этап сбоя, подтверждение причины и следующая проверка.</td><td><a href="./prompts.md#diagnostirovat-sboi">./prompts.md#diagnostirovat-sboi</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Создать источник курсов</strong></td><td>Манифест, ZIP и проверка котировки для одной пары.</td><td><a href="#sozdat-istochnik-kursov">#sozdat-istochnik-kursov</a></td></tr><tr><td><strong>Проверить ZIP перед передачей</strong></td><td>SHA-256, предпросмотр и результаты проверок стенда.</td><td><a href="#proverit-zip-pered-peredachei">#proverit-zip-pered-peredachei</a></td></tr><tr><td><strong>Подготовить обновление</strong></td><td>Сравнение релизов, проверка перехода и отката.</td><td><a href="#podgotovit-obnovlenie">#podgotovit-obnovlenie</a></td></tr><tr><td><strong>Диагностировать сбой</strong></td><td>Этап сбоя, подтверждение причины и следующая проверка.</td><td><a href="#diagnostirovat-sboi">#diagnostirovat-sboi</a></td></tr><tr><td><strong>Проверить HTTPS-вызов</strong></td><td>Маршрут, проверка токена и ответ обработчика.</td><td><a href="#proverit-https-vyzov">#proverit-https-vyzov</a></td></tr><tr><td><strong>Проверить права действия</strong></td><td>Разрешённая операция и отказ за пределами области.</td><td><a href="#proverit-prava-deistviya">#proverit-prava-deistviya</a></td></tr></tbody></table>
+
+## Подготовьте данные для агента <a href="#podgotovte-dannye-dlya-agenta" id="podgotovte-dannye-dlya-agenta"></a>
+
+| Что передать           | Где взять                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Определение результата | Запишите конкретную операцию и ожидаемое значение. Например, `health.check` возвращает `status: ok`.                            |
+| Контракты и исходники  | Приложите манифест, путь к коду, документацию поставщика и публичные типы SDK целевой установки, если используете `native_php`. |
+| Доступные проверки     | Укажите, есть ли стенд и права на предпросмотр, установку и включение. Дайте синтетические входные данные и безопасные журналы. |
+
+{% hint style="warning" %}
+Перед отправкой исходников и журналов замените API-ключи, токены, персональные данные и значения секретов синтетическими. В отчёте просите указывать ожидаемый и фактический результат каждой проверки.
+{% endhint %}
+
+***
 
 ## Создать источник курсов <a href="#sozdat-istochnik-kursov" id="sozdat-istochnik-kursov"></a>
 
@@ -65,5 +82,35 @@ description: >-
 Сначала установи этап сбоя: проверка пакета, установка, настройка, включение, проверка работы, профильная операция или фоновое выполнение. Сверь активный релиз, наличие разрешений и настроек, доступность обработчика, состояние планировщика и очереди, если они участвуют. Для HTTPS-обработчика сопоставь безопасные идентификаторы запроса и ответа без вывода токенов и секретов.
 
 Воспроизведи только безопасный сценарий на стенде. Для финансовой операции используй заглушку, проверь известный статус и исключи повторную отправку. Верни причину с подтверждающей проверкой, одну следующую проверку для оставшихся гипотез и ожидаемый результат минимального исправления. Отметь действия, которые не выполнялись.
+```
+{% endprompt %}
+
+## Проверить HTTPS-вызов <a href="#proverit-https-vyzov" id="proverit-https-vyzov"></a>
+
+На выходе получите схему обмена между двумя сервисами и результат проверки успешного вызова и отказа. [Внешний HTTPS-обработчик](remote-example.md)
+
+{% prompt description="Проверить HTTP-контракт и ответы обработчика" icon="rectangle-terminal" openInAIProviders="true" defaultExpanded="hidden" %}
+```markdown
+Проверь мой плагин по https://docs.iexexchanger.com/developers/razrabotka-plaginov/obzor/remote-example.
+
+Входные данные: [манифест], [исходники обработчика], [выбранная capability и действие], [доверенный URL Runtime API стенда]. Уточни, кто вызывает endpoint и какой результат должен получить.
+
+Сверь метод, маршрут, capability и версию API, Bearer-токен, ограничение размера и время выполнения. Проверь, что обработчик отправляет токен только доверенному Runtime API, сверяет экземпляр и возвращает структурированный результат. На заглушке проверь успешный ответ, запрос без токена и отказ Runtime API.
+
+Верни шаги проверки в панели и ожидаемые HTTP-ответы. Укажи, какие этапы ты запустил на стенде. В отчёт положи только синтетические данные, статусы и диагностические идентификаторы.
+```
+{% endprompt %}
+
+## Проверить права действия <a href="#proverit-prava-deistviya" id="proverit-prava-deistviya"></a>
+
+На выходе получите список прав по операциям и тест отказа за пределами одобренной области. [Среды выполнения и права](runtime.md)
+
+{% prompt description="Сверить права и подготовить ожидаемый отказ" icon="rectangle-terminal" openInAIProviders="true" defaultExpanded="hidden" %}
+```markdown
+Проверь разрешения по https://docs.iexexchanger.com/developers/razrabotka-plaginov/obzor/runtime и https://docs.iexexchanger.com/developers/razrabotka-plaginov/obzor/runtime-api.
+
+Входные данные: [capability и действия из манифеста], [ресурсы, которые читает или изменяет обработчик], [роли пользователей панели]. Для каждого действия свяжи заявленные permissions, abilities, scope и контекст ресурса. Укажи, что утверждает администратор установки и что проверяет Runtime API.
+
+Для каждого разрешения укажи одну разрешённую операцию и одну безопасную проверку отказа. Если работаешь только с исходниками, опиши ожидаемый результат и отметь стендовые проверки как предстоящие.
 ```
 {% endprompt %}
