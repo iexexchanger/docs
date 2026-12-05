@@ -5,7 +5,6 @@
 ## Разработчикам
 
 * [Обзор](developers/README.md)
-* [Публичный адрес файла курсов](developers/export-rates-url.md)
 
 ## Разработка плагинов
 
