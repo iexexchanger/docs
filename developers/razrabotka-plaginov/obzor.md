@@ -33,7 +33,7 @@ description: >-
 | Нативный источник курсов                         | `iEXPackages\PluginManager\Modules\Rates\Contracts\RateParserPluginInterface`, `RateParserContext` и `RateParserRuntimeRate` из `iEXPackages\PluginManager\Modules\Rates\DTO`.                                           |
 | Мерчант или выплаты через PHP                    | `iEXPackages\Payments\Core\Engine\AbstractGateway` и интерфейсы ответов из `iEXPackages\Payments\Core\Contracts`. Операции, классы запросов и ответов подбирайте по [руководству мерчанта](integrations/payment-integrations.md). |
 
-Проверяйте сигнатуры по `plugins/sdk/public-contract.json` из целевой поставки Backend. В ZIP включайте собственные классы плагина с путями из манифеста. Для HTTPS обработчика PHP SDK не требуется. [Среды выполнения](obzor/runtime.md)
+Проверяйте сигнатуры по `plugins/sdk/public-contract.json` из целевой поставки Backend. В ZIP включайте собственные классы плагина с путями из манифеста. Для HTTPS-обработчика PHP SDK не требуется. [Среды выполнения](obzor/runtime.md)
 
 ***
 
@@ -49,7 +49,7 @@ description: >-
 {% step %}
 ### Заполните манифест <a href="#zapolnite-manifest" id="zapolnite-manifest"></a>
 
-В [манифесте](obzor/manifest.md) укажите свой идентификатор пакета, нужный контракт и разрешения. Для каждого права укажите действие, которому оно требуется, и область доступа. Например, чтение одного ключа требует `secrets:read` с областью на этот ключ.
+В [манифесте](obzor/manifest.md) укажите свой идентификатор пакета, нужный контракт и разрешения. Запишите права экземпляра в `capabilities[].permissions`. Дополнительные права конкретного действия укажите в `runtime.config.actions[имя].abilities`. Если обработчик читает один секрет, запросите `secrets:read` и ограничьте область разрешения именем этого ключа.
 {% endstep %}
 
 {% step %}

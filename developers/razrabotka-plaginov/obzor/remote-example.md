@@ -93,7 +93,7 @@ sequenceDiagram
 {% step %}
 ### Запустите Node.js-обработчик <a href="#id-2.-zapustite-node.js-obrabotchik" id="id-2.-zapustite-node.js-obrabotchik"></a>
 
-В `handler.mjs` используется `IEX_GATEWAY_URL` с доверенным URL Runtime API. Перед запросом `GET /me` обработчик сверяет этот адрес с `X-iEX-Gateway-URL`, полученным от обменника. Дальше он проверяет экземпляр capability из ответа шлюза.
+В `handler.mjs` используется `IEX_GATEWAY_URL` с доверенным URL Runtime API. Перед запросом `GET /me` обработчик сверяет этот адрес с `X-iEX-Gateway-URL`, полученным от обменника. Обработчик сравнивает тип capability, версию API и `instance_key` в теле запроса и в ответе шлюза с настройками примера. Этого достаточно для демонстрационного ответа о доступности. Для обработчика, который читает данные или выполняет операции от имени одного пакета, дополнительно сверьте `data.capability.uuid` из `GET /me` с UUID установленного экземпляра из доверенной конфигурации. У разных пакетов могут совпадать тип, версия API и `instance_key`. Администратор может получить UUID в поле `capability_instances[].uuid` данных установленного плагина.
 
 {% code title="handler.mjs" %}
 ```javascript

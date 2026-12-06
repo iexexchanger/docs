@@ -6,7 +6,7 @@ description: >-
 
 # Промпты для разработки плагинов
 
-Выберите задачу и заполните параметры в квадратных скобках. Передайте агенту исходники пакета и название целевой поставки, а для проверки — отдельный стенд и синтетические данные. Секреты предоставляйте через защищённое окружение. Для поиска используйте [MCP документации](https://docs.iexexchanger.com/nachalo-raboty/rabota-s-ai/mcp) или [индекс Markdown](https://docs.iexexchanger.com/llms.txt).
+Выберите задачу и заполните параметры в квадратных скобках. Передайте агенту исходники пакета и название целевой поставки, а для проверки — отдельный стенд и синтетические данные. Храните секреты в защищённом окружении стенда. Передавайте агенту названия переменных и синтетические значения.
 
 <table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>Создать источник курсов</strong></td><td>Манифест, ZIP и проверка котировки для одной пары.</td><td><a href="#sozdat-istochnik-kursov">#sozdat-istochnik-kursov</a></td></tr><tr><td><strong>Проверить ZIP перед передачей</strong></td><td>SHA-256, предпросмотр и результаты проверок стенда.</td><td><a href="#proverit-zip-pered-peredachei">#proverit-zip-pered-peredachei</a></td></tr><tr><td><strong>Подготовить обновление</strong></td><td>Сравнение релизов, проверка перехода и отката.</td><td><a href="#podgotovit-obnovlenie">#podgotovit-obnovlenie</a></td></tr><tr><td><strong>Диагностировать сбой</strong></td><td>Этап сбоя, подтверждение причины и следующая проверка.</td><td><a href="#diagnostirovat-sboi">#diagnostirovat-sboi</a></td></tr><tr><td><strong>Проверить HTTPS-вызов</strong></td><td>Маршрут, проверка токена и ответ обработчика.</td><td><a href="#proverit-https-vyzov">#proverit-https-vyzov</a></td></tr><tr><td><strong>Проверить права действия</strong></td><td>Разрешённая операция и отказ за пределами области.</td><td><a href="#proverit-prava-deistviya">#proverit-prava-deistviya</a></td></tr></tbody></table>
 
@@ -21,6 +21,12 @@ description: >-
 {% hint style="warning" %}
 Перед отправкой исходников и журналов замените API-ключи, токены, персональные данные и значения секретов синтетическими. В отчёте просите указывать ожидаемый и фактический результат каждой проверки.
 {% endhint %}
+
+## Передайте документацию агенту
+
+- Для одной задачи приложите Markdown нужной статьи. Например, [манифест плагина в Markdown](https://docs.iexexchanger.com/developers/razrabotka-plaginov/obzor/manifest.md).
+- Для поиска по документации подключите публичный MCP по адресу `https://docs.iexexchanger.com/~gitbook/mcp`. Для чтения опубликованных страниц авторизация не требуется. [Настройка MCP документации](https://docs.iexexchanger.com/nachalo-raboty/rabota-s-ai/mcp)
+- Для загрузки без MCP используйте [индекс страниц](https://docs.iexexchanger.com/llms.txt) или [полный экспорт](https://docs.iexexchanger.com/llms-full.txt). Полный экспорт разбит на части. Ссылки на части указаны в начале файла.
 
 ***
 
