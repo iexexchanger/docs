@@ -19,7 +19,11 @@ description: >-
 | Пользователь рабочего стола           | Право `admin_widgets` на работу с виджетами и `admin_statistics` для карточки **Статус сервиса**.                   |
 | Плагин                                | Разрешение `workspace-widgets:provide` для регистрации и обработчика карточки.                                      |
 
+{% hint style="info" %}
 Для проверки готового ZIP перейдите к разделу [Установите и откройте виджет](#ustanovite-i-otkroite-vidzhet). Все шаги установки и приёмки доступны в панели управления.
+{% endhint %}
+
+***
 
 ## Файлы плагина <a href="#faily-plagina" id="faily-plagina"></a>
 
@@ -167,6 +171,8 @@ final class Plugin implements NativePluginCapabilityInterface
 
 Сохраните `value` в результате успешного вызова. Для следующего теста достаточно вернуть строку `"43"` и проверить, что после обновления и пересчёта та же карточка показывает **43**.
 
+***
+
 ## Соберите ZIP <a href="#soberite-zip" id="soberite-zip"></a>
 
 {% tabs %}
@@ -219,7 +225,11 @@ zip -X ../service-status.zip iex-plugin.json src/Plugin.php
 * [ ] Под ролью с `admin_widgets` без `admin_statistics` карточка недоступна в каталоге.
 * [ ] После тестового обновления карточка показывает **43** под разрешённой ролью.
 
-Для обновления замените `value` на строку `"43"`, увеличьте `package.version`, соберите ZIP и обновите установленный пакет через панель. Оставьте прежними `package.namespace`, `package.name`, `instance_key` и ключ виджета. Тогда рабочий стол продолжит использовать прежнюю карточку. [Установка и обновление пакета](../release/lifecycle.md)
+Для обновления замените `value` на строку `"43"`, увеличьте `package.version`, соберите ZIP и обновите установленный пакет через панель. Оставьте прежними `package.namespace`, `package.name`, `instance_key` и ключ виджета. Тогда рабочий стол продолжит использовать прежнюю карточку.
+
+{% content-ref url="../release/lifecycle.md" %}
+[Установка и обновление пакета](../release/lifecycle.md)
+{% endcontent-ref %}
 
 <details>
 

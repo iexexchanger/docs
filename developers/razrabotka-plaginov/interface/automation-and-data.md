@@ -22,6 +22,8 @@ description: >-
 Перед тестом проверьте, что синтетическую пару не используют действующие направления обмена. На стенде с рабочими данными дождитесь, пока администратор подготовит изолированную установку.
 {% endhint %}
 
+***
+
 ## Создайте манифест <a href="#sozdaite-manifest" id="sozdaite-manifest"></a>
 
 Сохраните файл под именем `iex-plugin.json`. Возможность `events.consumer` подписывается на `rates.updated`, а отдельная `integration.generic` запускает `demo.tick` по cron. Для подписки и расписания используется общий PHP-обработчик. [Исходник манифеста](../../../.gitbook/assets/automation-demo-manifest.json)
@@ -162,6 +164,8 @@ final class Plugin implements NativePluginCapabilityInterface
 | `demo.tick`      | В payload находится `mode: demo`, а в контексте имя расписания `demo-tick`. | `{"completed":"demo-tick"}`    |
 | Другое действие  | Действие отсутствует в обработчике.                                         | Ошибка `unsupported_request`.  |
 
+***
+
 ## Установите и проверьте расписание <a href="#ustanovite-i-proverte-raspisanie" id="ustanovite-i-proverte-raspisanie"></a>
 
 {% stepper %}
@@ -222,6 +226,8 @@ final class Plugin implements NativePluginCapabilityInterface
 | Панель метрик недоступна                  | Проверьте `admin_plugin_view` и откройте метрики под назначенной ролью.                                                     |
 
 </details>
+
+***
 
 ## Данные события и повторы <a href="#dannye-sobytiya-i-povtory" id="dannye-sobytiya-i-povtory"></a>
 

@@ -48,6 +48,8 @@ description: >-
 
 В смешанном нативном ZIP можно объявить платёжный шлюз в `runtime.config.payment_gateway`, а обработчики для остальных capabilities — в `runtime.config.native_handlers`. Ключ записи `native_handlers` совпадает с ключом capability. У каждой записи укажите `class`, `entrypoint` и карту PSR-4 `autoload`. Выбирайте один из способов для каждой платёжной capability.
 
+***
+
 ## Как выдаются права <a href="#kak-vydayutsya-prava" id="kak-vydayutsya-prava"></a>
 
 На примере виджета для рабочего стола цепочка выглядит так.
@@ -87,6 +89,8 @@ description: >-
 В `Authorization` он передаёт токен текущего вызова, в `X-iEX-Gateway-URL` — базовый URL Runtime API. Сверьте URL с заранее настроенным адресом доверенного Backend. Для проверки токена и работы с ресурсами используйте [Runtime API](runtime-api.md).
 
 Для `events.consumer` точку вызова создаёт подписка на поддерживаемое событие и обработчик `events.deliver`. События проходят через очередь и могут доставляться повторно. Для `integration.generic` работу запускает вызывающий потребитель или расписание, предусмотренное контрактом. [События, расписания и данные](../interface/automation-and-data.md)
+
+***
 
 ## Как локализовать отказ <a href="#kak-lokalizovat-otkaz" id="kak-lokalizovat-otkaz"></a>
 

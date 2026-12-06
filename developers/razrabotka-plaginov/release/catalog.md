@@ -91,7 +91,11 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\docs-demo-rates.zip
 {% endtab %}
 {% endtabs %}
 
-Попросите получателя сверить выпуск в предпросмотре, установить его на стенд и сообщить результат контроля. [Установка и обновление](lifecycle.md)
+Попросите получателя сверить выпуск в предпросмотре, установить его на стенд и сообщить результат контроля.
+
+{% content-ref url="lifecycle.md" %}
+[Установка и обновление](lifecycle.md)
+{% endcontent-ref %}
 
 ***
 
@@ -215,6 +219,8 @@ php artisan iex:plugins:catalog-index status
 | `valid`, карточки нет  | Проверьте, попал ли выпуск в индекс и не определяет ли отображаемый релиз подписанная публикация того же пакета в официальном каталоге. |
 
 </details>
+
+***
 
 ## Как читать отметку издателя <a href="#kak-chitat-otmetku-izdatelya" id="kak-chitat-otmetku-izdatelya"></a>
 

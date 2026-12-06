@@ -18,6 +18,8 @@ description: >-
 | Добавить экран с текстом, показателями, таблицей или формой             | `ui.admin`                                             | Пункт меню открывает экран. Загрузка данных и запуск действий регулируются правами пользователя. |
 | Отреагировать на изменение данных или выполнять работу периодически     | `events.consumer` или расписание `integration.generic` | Обработчик получает событие или плановый вызов. Выполнение видно в метриках плагина.             |
 
+***
+
 ## От демонстрационного ZIP к своему плагину <a href="#ot-demonstracionnogo-zip-k-svoemu-plaginu" id="ot-demonstracionnogo-zip-k-svoemu-plaginu"></a>
 
 {% stepper %}
@@ -47,5 +49,3 @@ description: >-
 {% content-ref url="obzor/runtime.md" %}
 [/pages/OlxTonbtI6Rv7o6HwhbD](obzor/runtime.md)
 {% endcontent-ref %}
-
-***

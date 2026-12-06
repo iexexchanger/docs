@@ -8,7 +8,11 @@ description: >-
 
 Подключите чат, аналитический скрипт или дополнительные стили через каталог `ng-custom`. Режим браузера подходит для кода, который должен работать при переходах внутри сайта. SSR подходит для разметки, которую сервису нужно найти в исходном HTML-ответе.
 
-Подготовьте домен клиентского сайта, [SSH-доступ к серверу Frontend](https://docs.iexexchanger.com/server-i-dannye/podklyuchenie-k-serveru-po-ssh) и права `sudo` для изменения файлов. Если у вас есть доступ только к панели управления, передайте подготовленную вставку администратору сервера. Он выберет файл и проверит результат на тестовом домене.
+Подготовьте домен клиентского сайта, SSH-доступ к серверу Frontend и права `sudo` для изменения файлов. Если у вас есть доступ только к панели управления, передайте подготовленную вставку администратору сервера. Он выберет файл и проверит результат на тестовом домене.
+
+{% content-ref url="https://docs.iexexchanger.com/server-i-dannye/podklyuchenie-k-serveru-po-ssh" %}
+[SSH-доступ к серверу Frontend](https://docs.iexexchanger.com/server-i-dannye/podklyuchenie-k-serveru-po-ssh)
+{% endcontent-ref %}
 
 Штатный каталог для вставок:
 
@@ -160,6 +164,8 @@ SSR-вставки выполняются при полной загрузке �
 <link rel="stylesheet" href="/ng-custom/custom.css">
 ```
 
+***
+
 ## Включение при новой установке <a href="#vklyuchenie-pri-novoi-ustanovke" id="vklyuchenie-pri-novoi-ustanovke"></a>
 
 До запуска новой установки режимы можно включить в `/home/installer/install.yaml`:
@@ -256,6 +262,8 @@ sudo journalctl -u iex-frontend.service -n 100 --no-pager
 {% hint style="info" %}
 Перезапуск требуется после изменения переменных в `frontend.env`. После обычного изменения содержимого HTML, CSS или JavaScript повторная сборка и перезапуск Frontend не требуются.
 {% endhint %}
+
+***
 
 ## Редактирование пользовательских файлов <a href="#redaktirovanie-polzovatelskikh-failov" id="redaktirovanie-polzovatelskikh-failov"></a>
 
@@ -406,6 +414,8 @@ sudo chmod --reference=/var/www/iexexchanger/shared/frontend/ng-custom/client-sn
 ```bash
 curl -I https://ваш_домен/ng-custom/custom.css
 ```
+
+***
 
 ## API браузерного режима <a href="#api-brauzernogo-rezhima" id="api-brauzernogo-rezhima"></a>
 
@@ -558,6 +568,8 @@ initial
 navigation
 ```
 
+***
+
 ## Работа с SSR-вставками <a href="#rabota-s-ssr-vstavkami" id="rabota-s-ssr-vstavkami"></a>
 
 SSR-файлы содержат готовые фрагменты HTML.
@@ -667,6 +679,10 @@ ssr-body-end.html
 2. Подкаталог языка Frontend по умолчанию.
 3. Корень общего каталога `ng-custom`.
 
+<details>
+
+<summary>Пример выбора файла для английской страницы</summary>
+
 Например, для английской страницы и языка по умолчанию `ru` порядок будет следующим:
 
 ```
@@ -674,6 +690,8 @@ ng-custom/en/ssr-head.html
 ng-custom/ru/ssr-head.html
 ng-custom/ssr-head.html
 ```
+
+</details>
 
 Используется первый существующий файл.
 
@@ -684,6 +702,8 @@ ng-custom/ssr-head.html
 {% hint style="info" %}
 Автоматическая локализация применяется только к SSR-файлам. Браузерный режим всегда загружает корневые `client-scripts.js` и `client-snippets.html`.
 {% endhint %}
+
+***
 
 ## Применение изменений <a href="#primenenie-izmenenii" id="primenenie-izmenenii"></a>
 
@@ -848,6 +868,10 @@ JavaScript получает доступ к странице с теми же в
 * не вставляйте полный HTML-документ;
 * не используйте `<base>`.
 
+<details>
+
+<summary>Если Content Security Policy блокирует внешний ресурс</summary>
+
 Если внешний ресурс блокируется Content Security Policy, разрешите только необходимый домен в соответствующей директиве:
 
 ```
@@ -859,6 +883,10 @@ style-src
 ```
 
 Набор директив зависит от того, какие ресурсы загружает интеграция. Не добавляйте широкие разрешения без необходимости.
+
+</details>
+
+***
 
 ## Если браузерный код не выполняется <a href="#esli-brauzernyi-kod-ne-vypolnyaetsya" id="esli-brauzernyi-kod-ne-vypolnyaetsya"></a>
 
@@ -993,13 +1021,23 @@ sudo journalctl -u iex-frontend.service -n 100 --no-pager
 /var/www/iexexchanger/shared/frontend/ng-custom
 ```
 
+***
+
 ## Отключение пользовательских вставок <a href="#otklyuchenie-polzovatelskikh-vstavok" id="otklyuchenie-polzovatelskikh-vstavok"></a>
+
+{% stepper %}
+{% step %}
+### Откройте файл настроек Frontend
 
 Откройте:
 
 ```bash
 sudoedit /etc/iexexchanger/frontend.env
 ```
+{% endstep %}
+
+{% step %}
+### Выключите оба режима
 
 Для полного отключения установите:
 
@@ -1007,6 +1045,10 @@ sudoedit /etc/iexexchanger/frontend.env
 CLIENT_CUSTOM_SCRIPTS_ENABLED="false"
 CLIENT_CUSTOM_SSR_ENABLED="false"
 ```
+{% endstep %}
+
+{% step %}
+### Перезапустите и проверьте службу
 
 Перезапустите Frontend:
 
@@ -1016,6 +1058,8 @@ sudo systemctl is-active iex-frontend.service
 ```
 
 Отключение режима не удаляет содержимое файлов.
+{% endstep %}
+{% endstepper %}
 
 {% hint style="danger" %}
 Даже при выключенных режимах статические файлы могут оставаться доступными напрямую через `/ng-custom/`. Если в файл случайно попал секрет, немедленно удалите его из публичного каталога и отзовите или замените сам секрет.

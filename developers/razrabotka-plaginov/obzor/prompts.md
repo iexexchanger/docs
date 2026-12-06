@@ -68,6 +68,8 @@ description: >-
 ```
 {% endprompt %}
 
+***
+
 ## Диагностировать сбой <a href="#diagnostirovat-sboi" id="diagnostirovat-sboi"></a>
 
 На выходе получите подтверждённый этап сбоя и проверку, которая отделяет причину от симптома. См. [диагностику плагинов](../release/testing.md).

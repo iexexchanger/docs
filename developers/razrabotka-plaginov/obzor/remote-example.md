@@ -40,6 +40,8 @@ sequenceDiagram
 Используйте один точный HTTPS-адрес Runtime API в настройке обработчика. Он передаёт Bearer-токен на этот адрес только после сверки заголовка `X-iEX-Gateway-URL`.
 {% endhint %}
 
+***
+
 {% stepper %}
 {% step %}
 ### Укажите адрес в манифесте <a href="#id-1.-ukazhite-adres-v-manifeste" id="id-1.-ukazhite-adres-v-manifeste"></a>
@@ -239,6 +241,8 @@ curl -i -X POST https://plugin.example.com/iex/invoke
 4. Нажмите **Проверить работу**. Успешная проверка подтверждает, что Backend вызвал ваш обработчик, тот проверил токен и вернул ответ. Предпросмотр ZIP проверяет пакет отдельно от запуска.
 {% endstep %}
 {% endstepper %}
+
+***
 
 ## Как выглядит вызов и ответ <a href="#kak-vyglyadit-vyzov-i-otvet" id="kak-vyglyadit-vyzov-i-otvet"></a>
 

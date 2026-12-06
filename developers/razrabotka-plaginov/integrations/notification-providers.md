@@ -174,6 +174,8 @@ unzip -l notification-demo.zip
 {% endstep %}
 {% endstepper %}
 
+***
+
 ### Проверка в панели <a href="#proverka-v-paneli" id="proverka-v-paneli"></a>
 
 {% stepper %}
@@ -254,6 +256,8 @@ SmartNotifier вызывает драйвер через `notifications.test` п
 }
 ```
 {% endcode %}
+
+***
 
 ## Подключите тестовую учётную запись провайдера <a href="#podklyuchite-testovuyu-uchyotnuyu-zapis-provaidera" id="podklyuchite-testovuyu-uchyotnuyu-zapis-provaidera"></a>
 
@@ -338,7 +342,9 @@ GET /core/resources/notifications.connection_secret?connection_id=42&key=api_key
 {% endtab %}
 {% endtabs %}
 
+{% content-ref url="../obzor/runtime-api.md" %}
 [Как вызывать Runtime API](../obzor/runtime-api.md)
+{% endcontent-ref %}
 
 ### Проверьте sandbox провайдера <a href="#proverte-sandbox-provaidera" id="proverte-sandbox-provaidera"></a>
 

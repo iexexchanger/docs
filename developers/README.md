@@ -24,7 +24,7 @@ description: >-
 {% step %}
 ### Проверьте пакет и установите его на стенде <a href="#proverte-paket-i-ustanovite-ego-na-stende" id="proverte-paket-i-ustanovite-ego-na-stende"></a>
 
-Откройте **«Плагины» — «Установленные плагины»**. В сценарии установки выберите «ZIP-файл» и нажмите «Проверить пакет». После успешной проверки установите и включите пакет на тестовом обменнике. [Установка плагина](razrabotka-plaginov/release/lifecycle.md)
+Откройте **«Плагины» — «Установленные плагины»**. В сценарии установки выберите «ZIP-файл» и нажмите «Проверить пакет». После успешной проверки установите и включите пакет на тестовом обменнике.
 {% endstep %}
 
 {% step %}
@@ -37,6 +37,12 @@ description: >-
 {% hint style="success" %}
 Первый пример пройден, когда после двух обновлений на стенде видна одна учебная пара с ожидаемым курсом. Перед изменением кода сохраните ZIP, который дал этот результат.
 {% endhint %}
+
+{% content-ref url="razrabotka-plaginov/release/lifecycle.md" %}
+[Установка плагина](razrabotka-plaginov/release/lifecycle.md)
+{% endcontent-ref %}
+
+***
 
 ## Что вы хотите разработать? <a href="#chto-vy-khotite-razrabotat" id="chto-vy-khotite-razrabotat"></a>
 

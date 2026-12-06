@@ -117,6 +117,8 @@ unzip -Z1 ../demo-rates.zip
 
 В списке должна быть ровно одна строка `iex-plugin.json`. Если вывод начинается с `demo-rates/`, пересоберите ZIP из файла внутри папки.
 
+***
+
 ## Установите источник и опубликуйте тестовую котировку <a href="#ustanovite-istochnik-i-opublikuite-testovuyu-kotirovku" id="ustanovite-istochnik-i-opublikuite-testovuyu-kotirovku"></a>
 
 {% stepper %}
@@ -189,6 +191,8 @@ unzip -Z1 ../demo-rates.zip
 {% endcode %}
 
 Это тело ответа для [HTTPS-обработчика](../obzor/remote-example.md). `buy` используется как базовая цена, `sell` передавайте, когда провайдер действительно поставляет отдельную цену продажи. Превратите ответ поставщика в эту структуру, ограничьте время запроса и проверяйте валюты, положительность цены и свежесть данных. При тайм-ауте или при ответе без пригодных котировок возвращайте ошибку runtime с диагностическим сообщением без секретов. Проверьте, что такой сбой сохраняет последнюю успешную цену и отражается в состоянии обновления.
+
+***
 
 ## Соберите PHP-парсер с локальным ответом поставщика <a href="#soberite-php-parser-s-lokalnym-otvetom-postavshika" id="soberite-php-parser-s-lokalnym-otvetom-postavshika"></a>
 
@@ -350,6 +354,8 @@ final class Parser implements RateParserPluginInterface
 ```
 {% endcode %}
 
+***
+
 ### Проверьте результат в панели <a href="#proverte-rezultat-v-paneli" id="proverte-rezultat-v-paneli"></a>
 
 {% stepper %}
@@ -393,7 +399,11 @@ unzip -Z1 ../demo-php-rates.zip
 {% endstep %}
 {% endstepper %}
 
-При переходе на API сохраните преобразование в `RateParserRuntimeRate` и проверку данных до возврата результата. Если поставщик предоставляет меняющийся каталог, проверьте поддержку `rateParser.discoverOnInstall` в своей установке. В этом примере `discoverOnInstall: false` и состав пар известен при сборке. [Способы исполнения и SDK](../obzor/runtime.md)
+При переходе на API сохраните преобразование в `RateParserRuntimeRate` и проверку данных до возврата результата. Если поставщик предоставляет меняющийся каталог, проверьте поддержку `rateParser.discoverOnInstall` в своей установке. В этом примере `discoverOnInstall: false` и состав пар известен при сборке.
+
+{% content-ref url="../obzor/runtime.md" %}
+[Способы исполнения и SDK](../obzor/runtime.md)
+{% endcontent-ref %}
 
 {% prompt description="Собрать и проверить плагин источника курсов" icon="rectangle-terminal" openInAIProviders="true" defaultExpanded="hidden" %}
 ```markdown

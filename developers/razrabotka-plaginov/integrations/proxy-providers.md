@@ -162,6 +162,8 @@ unzip -l rates-proxy-demo.zip
 {% endstep %}
 {% endstepper %}
 
+***
+
 ## Контракт запроса и результата <a href="#kontrakt-zaprosa-i-rezultata" id="kontrakt-zaprosa-i-rezultata"></a>
 
 Для обычного запроса курсов хост вызывает `proxy.resolve` с таким `payload`. Имя назначения читается из `payload.context.purpose`. Для других поддерживаемых процессов используются `merchant` и `payout`. Учебный ZIP реализует только `rates`.

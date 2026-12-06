@@ -20,6 +20,8 @@ description: >-
 Проверяйте Demo Pay на стенде с отдельными платёжными аккаунтами. Учебный реквизит `DEMO-NO-TRANSFER` предназначен только для просмотра. Внешние запросы, платёжные ключи и денежные переводы этому примеру не нужны.
 {% endhint %}
 
+***
+
 ## Как устроен пакет <a href="#kak-ustroen-paket" id="kak-ustroen-paket"></a>
 
 | Шаг             | Входные данные запроса                          | Что возвращает Demo Pay                                                                                                          |
@@ -30,6 +32,8 @@ description: >-
 | `fetch_payout`  | `externalId` принятой выплаты                   | Отдельное чтение возвращает `pending` с тем же ID                                                                                |
 
 Обе стороны используют один alias `docs_demo_pay` и разные платёжные аккаунты. В манифесте у приёма свои разрешения `payments:initiate` и `payments:read`, у выплат свои `payouts:initiate` и `payouts:read`. Хост определяет аккаунт по назначению операции. Для рабочего шлюза поля подключения размещайте в `inputs.merchant.fields` и `inputs.pay.fields`, параметры поведения — в соответствующих `options_fields`. [Манифест и разрешения](../obzor/manifest.md)
+
+***
 
 ## Соберите ZIP <a href="#soberite-zip" id="soberite-zip"></a>
 
@@ -677,6 +681,8 @@ final class FetchPayoutRequest extends DemoRequest
 
 </details>
 
+***
+
 ## Установите и проверьте мерчант <a href="#ustanovite-i-proverte-merchant" id="ustanovite-i-proverte-merchant"></a>
 
 {% stepper %}
@@ -778,7 +784,11 @@ final class FetchPayoutRequest extends DemoRequest
 {% endstep %}
 {% endstepper %}
 
-Проверьте на заглушке, что повтор выдачи сохраняет ID, счёт из другой заявки отклоняется, ожидание отличается от оплаченного статуса, а принятая выплата остаётся отложенной до подтверждения. Перед подключением реального провайдера прогоните в его sandbox несовпадение суммы и валюты, ошибки авторизации, повтор уведомления и тайм-аут после принятия денежной команды. [Проверки готового плагина](../release/testing.md)
+Проверьте на заглушке, что повтор выдачи сохраняет ID, счёт из другой заявки отклоняется, ожидание отличается от оплаченного статуса, а принятая выплата остаётся отложенной до подтверждения. Перед подключением реального провайдера прогоните в его sandbox несовпадение суммы и валюты, ошибки авторизации, повтор уведомления и тайм-аут после принятия денежной команды.
+
+{% content-ref url="../release/testing.md" %}
+[Проверки готового плагина](../release/testing.md)
+{% endcontent-ref %}
 
 {% prompt description="Подготовить учебный и рабочий адаптер мерчанта или выплат" icon="rectangle-terminal" openInAIProviders="true" defaultExpanded="hidden" %}
 ```markdown
